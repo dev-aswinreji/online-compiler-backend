@@ -1,11 +1,11 @@
-import { runJavascript } from "../services/jsService.js";
+import { runJavaScript } from "../services/jsService.js";
 
 export const executeCode = async (req,res) => {
   const { language, code } = req.body;
   try {
     
     if(language === 'javascript'){
-      const result = runJavascript(code);
+      const result = runJavaScript(code);
       console.log(result,'result is here')
       return res.json({output:result})
     }else if (language === 'python'){
